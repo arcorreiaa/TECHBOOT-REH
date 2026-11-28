@@ -1,0 +1,93 @@
+{
+  "fonte_geral": "Referência didática ENGSW01 — síntese do AIP Brasil (AISWEB DECEA). Operação real: NOTAM + AIP vigente.",
+  "aerodromos": [
+    {
+      "icao": "SBSP",
+      "nome": "São Paulo / Congonhas — Deputado Freitas Nobre",
+      "tma_reh": "SBSP",
+      "alerta_icao": "SBSP é Congonhas (capital). Guarulhos é SBGR (pistas 09L/27R e 09R/27L — não confundir).",
+      "pistas": [
+        {
+          "designador": "17R/35L",
+          "papel": "principal",
+          "dimensoes_m": "1883 x 45",
+          "ils": "CAT I 17R e 35L",
+          "observacoes": "DTHR deslocados; EMAS; uso doméstico/jatos conforme AIP (restrições de envergadura/tipo)."
+        },
+        {
+          "designador": "17L/35R",
+          "papel": "auxiliar",
+          "dimensoes_m": "1495 x 45",
+          "ils": "Não precisão (RNP/VOR)",
+          "observacoes": "Táxi entre pistas via A/B/C/D com coordenação da TWR."
+        }
+      ],
+      "pista_em_uso": "Configuração 17 ou 35 conforme vento/NOTAM; consulte ATIS e TWR para pista ativa.",
+      "radios_mhz": [
+        {"servico": "ATIS", "indicativo": "São Paulo Information", "mhz": 127.65},
+        {"servico": "DEL", "indicativo": "São Paulo Clearance", "mhz": 120.6},
+        {"servico": "GND", "indicativo": "São Paulo Ground", "mhz": 121.9},
+        {"servico": "TWR", "indicativo": "São Paulo Tower", "mhz": 127.15, "reserva_mhz": 118.05},
+        {"servico": "HEL_CONTROL", "indicativo": "Helicopter Control", "mhz": 118.35}
+      ],
+      "pouso_permissao": "Autorização de pouso/decolagem apenas com TWR/GND publicados. Este assistente NÃO emite clearance — informe dados da base e encaminhe contato rádio."
+    },
+    {
+      "icao": "SBRJ",
+      "nome": "Rio de Janeiro / Santos Dumont",
+      "tma_reh": "SBRJ",
+      "alerta_icao": "Santos Dumont (centro Rio); Galeão operações longo curso é SBGL.",
+      "pistas": [
+        {
+          "designador": "02R/20L",
+          "papel": "principal",
+          "dimensoes_m": "1323 x 42",
+          "ils": "RNP/VOR",
+          "observacoes": "Operações comerciais/jato conforme capacidade."
+        },
+        {
+          "designador": "02L/20R",
+          "papel": "auxiliar",
+          "dimensoes_m": "1260 x 30",
+          "ils": "Visual / aviação geral",
+          "observacoes": "Cruza-se ao táxiar para a principal — clearance da TWR."
+        }
+      ],
+      "pista_em_uso": "Configuração 02 ou 20 conforme vento; confirmar com ATIS/TWR.",
+      "radios_mhz": [
+        {"servico": "ATIS", "indicativo": "Rio Information", "mhz": 132.65},
+        {"servico": "DEL", "indicativo": "Rio Clearance", "mhz": 121.05},
+        {"servico": "GND", "indicativo": "Rio Ground", "mhz": 121.7},
+        {"servico": "TWR", "indicativo": "Rio Tower", "mhz": 118.7}
+      ],
+      "pouso_permissao": "Clearance somente via ATS no aeródromo. Assistência REH não substitui TWR."
+    },
+    {
+      "icao": "SBRF",
+      "nome": "Recife / Guararapes — Gilberto Freyre (internacional)",
+      "tma_reh": "SBRF",
+      "fir": "SBRE",
+      "categorias_aeronave": ["jato", "turbohelice", "asa_fixa", "helicoptero"],
+      "codigo_aerodromo_icao": "4E",
+      "alerta_icao": "Aeroporto internacional da capital pernambucana. Helipontos urbanos de Recife têm códigos SD*/SN*/SW* — não pousar jato neles.",
+      "pistas": [
+        {
+          "designador": "18/36",
+          "papel": "única",
+          "dimensoes_m": "2937 x 45",
+          "ils": "ILS CAT I cabeceira 18; cabeceira 36 NPA (RNP/VOR)",
+          "observacoes": "Preferencial 18; THR 18 deslocada 186 m; PCA 850/F/A/X/T; aeronaves até código 4E; B747-8F requer coordenação especial."
+        }
+      ],
+      "pista_em_uso": "Preferencial 18 com vento de proa; 36 quando componente de cauda ou condição publicada; confirmar ATIS e TWR.",
+      "radios_mhz": [
+        {"servico": "ATIS", "indicativo": "Recife Information (D-ATIS)", "mhz": 127.65},
+        {"servico": "DEL", "indicativo": "Tráfego Recife (DCL)", "mhz": 118.9},
+        {"servico": "GND", "indicativo": "Solo Recife", "mhz": 121.85},
+        {"servico": "TWR", "indicativo": "Torre Recife", "mhz": 118.35, "reserva_mhz": 125.25},
+        {"servico": "OPR", "indicativo": "Operações Recife", "mhz": 122.5}
+      ],
+      "pouso_permissao": "Clearance via Tráfego (DCL) / Solo / TWR. Helicópteros em Guararapes seguem procedimento ATS publicado — não confundir com helipontos listados em instalacoes_recife.json."
+    }
+  ]
+}

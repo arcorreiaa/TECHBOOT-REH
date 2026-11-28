@@ -1,0 +1,53 @@
+{
+  "tmas": ["SBSP", "SBRJ"],
+  "corredores": [
+    {
+      "id": "REH-SP-VISUAL-NORTE",
+      "nome_curto": "Visual Norte",
+      "aliases": ["visual norte", "corredor norte", "vn sp", "reh norte sbsp"],
+      "tma": "SBSP",
+      "altitude_min_ft": 1500,
+      "altitude_max_ft": 2500,
+      "altitude_autorizada_padrao_ft": 2000,
+      "pontos_notificacao": ["PN-VN1", "PN-VN2", "HELIPONTO-MORUMBI"],
+      "restricoes_meteorologicas": "VMC obrigatório; teto mínimo 2500 ft AGL na rota; visibilidade horizontal ≥ 5 km; vento máx 25 kt na componente de travessia.",
+      "notas_operacionais": "Entrada pelo PN-VN1 com contato prévio TWR SBSP; manter escuta 118.305 MHz."
+    },
+    {
+      "id": "REH-SP-VISUAL-SUL",
+      "nome_curto": "Visual Sul",
+      "aliases": ["visual sul", "corredor sul", "vs sp", "reh sul sbsp", "heliponto ibirapuera"],
+      "tma": "SBSP",
+      "altitude_min_ft": 1600,
+      "altitude_max_ft": 2800,
+      "altitude_autorizada_padrao_ft": 2200,
+      "pontos_notificacao": ["PN-VS1", "PN-VS2", "IBIRAPUERA-HP"],
+      "restricoes_meteorologicas": "VMC; proibido IFR no corredor; CB ou trovoada a 10 NM exige desvio ou pouso; teto mín 3000 ft.",
+      "notas_operacionais": "Cruzamento com fluxo fixo-wind apenas com autorização explícita do APP."
+    },
+    {
+      "id": "REH-RJ-GUANABARA",
+      "nome_curto": "Guanabara",
+      "aliases": ["guanabara", "corredor guanabara", "reh rj", "tma rio", "sbrj visual"],
+      "tma": "SBRJ",
+      "altitude_min_ft": 1200,
+      "altitude_max_ft": 2000,
+      "altitude_autorizada_padrao_ft": 1500,
+      "pontos_notificacao": ["PN-GB1", "PN-GB2", "SORRISO", "Urca"],
+      "restricoes_meteorologicas": "VMC; visibilidade ≥ 8 km sobre baía; rajada > 30 kt na Serra do Mar impede operação no trecho PN-GB2–Urca.",
+      "notas_operacionais": "Notificação compulsória em todos os waypoints; handoff ao APP Santos Dumont se desviar para pista 02R."
+    },
+    {
+      "id": "REH-RJ-LITORAL",
+      "nome_curto": "Litoral Sul RJ",
+      "aliases": ["litoral", "litoral sul", "reh litoral", "barra da tijuca corredor"],
+      "tma": "SBRJ",
+      "altitude_min_ft": 1000,
+      "altitude_max_ft": 1800,
+      "altitude_autorizada_padrao_ft": 1400,
+      "pontos_notificacao": ["PN-LT1", "BARRA-HP", "PN-LT2"],
+      "restricoes_meteorologicas": "VMC; neblina costeira (vis < 3 km) bloqueia PN-LT1; operação noturna restrita conforme AIP SUP.",
+      "notas_operacionais": "Tráfego de asa fixa na faixa 2500–3500 ft — manter separação vertical."
+    }
+  ]
+}

@@ -1,0 +1,636 @@
+{
+  "fonte": "ROTAER AISWEB/DECEA — snapshot didático ENGSW01 (páginas públicas aisweb.decea.mil.br). Não substitui NOTAM/AIP vigente.",
+  "fir": "SBRE",
+  "jurisdicao": "CINDACTA 3",
+  "cidade_ref": "Recife",
+  "uf": "PE",
+  "aerodromo_principal_icao": "SBRF",
+  "nascer_por_sol_recife_utc_exemplo": {
+    "nascer": "07:51",
+    "por_do_sol": "20:24"
+  },
+  "helipontos": [
+    {
+      "icao": "SDEC",
+      "tipo_instalacao": "heliponto",
+      "nome": "Empresarial Charles Darwin",
+      "cidade": "Recife",
+      "uf": "PE",
+      "ciad": "PE0020",
+      "rotaer_damdt": "D-AMDT 35/20",
+      "coordenadas": "08 03 56S/034 53 48W",
+      "classificacao_rotaer": "HELPN PRIV UTC-3 VFR L26",
+      "elevacao_m_ft": "141 (463)",
+      "plataforma": "01 - ( 18x18 CONC 3.0t L30 , L34 )",
+      "peso_max_pouso_t": 3.0,
+      "fir": "SBRE",
+      "regulamentos_locais": [
+        "Compulsória a apresentação de PLN e suas atualizações através de TEL à Sala AIS de Recife.",
+        "PRB OPS de HEL WO RDO.",
+        "CTC compulsório com APP-RECIFE BFR iniciar TKOF."
+      ],
+      "aliases": [
+        "charles darwin",
+        "empresarial charles darwin",
+        "sdec"
+      ],
+      "uso": "corporativo",
+      "categorias_aeronave": [
+        "helicoptero"
+      ],
+      "envergadura_icao_max": "H",
+      "rotaer": {
+        "aisweb_url": "https://aisweb.decea.mil.br/?codigo=SDEC&i=aerodromos",
+        "icao_consulta": "SDEC",
+        "tipo_instalacao_rotaer": "HELPN",
+        "utilizacao": "PRIV",
+        "operacao_iluminacao": "VFR L26",
+        "elevacao_texto": "141(463)",
+        "elevacao_m": 141,
+        "elevacao_ft": 463,
+        "plataforma": "01 - ( 18x18 CONC 3.0t L30 , L34 )",
+        "peso_max_pouso_t": 3.0,
+        "fir": "SBRE",
+        "jurisdicao_atc": "CINDACTA 3",
+        "regulamentos_trafego_local": [
+          "Compulsória a apresentação de PLN e suas atualizações através de TEL à Sala AIS de Recife.",
+          "PRB OPS de HEL WO RDO.",
+          "CTC compulsório com APP-RECIFE BFR iniciar TKOF."
+        ],
+        "regulamentos_locais_aerodromo": [],
+        "procedimentos_voo": [],
+        "informacao_adicional": [],
+        "dados_geograficos_administrativos": []
+      }
+    },
+    {
+      "icao": "SSLV",
+      "tipo_instalacao": "heliponto",
+      "nome": "Jerusalem Medical Center",
+      "cidade": "Recife",
+      "uf": "PE",
+      "ciad": "PE0064",
+      "rotaer_damdt": "D-AMDT 35/20",
+      "coordenadas": "08 03 53S/034 53 32W",
+      "classificacao_rotaer": "HELPN PRIV UTC-3 VFR L26",
+      "elevacao_m_ft": "73 (239)",
+      "plataforma": "05 - ( 20x20 CONC 4 t L30 )",
+      "peso_max_pouso_t": 4.0,
+      "fir": "SBRE",
+      "regulamentos_locais": [
+        "PRB OPS de Helicópteros sem EQPT RDO em funcionamento;",
+        "Compulsória apresentação de PLN e suas respectivas atualizações a qualquer Sala AIS credenciada da FIR de origem ou à Sala AIS de Recife;",
+        "CTC compulsório com APP-Recife BFR TKOF."
+      ],
+      "aliases": [
+        "jerusalem medical",
+        "sslv"
+      ],
+      "uso": "hospitalar",
+      "categorias_aeronave": [
+        "helicoptero"
+      ],
+      "envergadura_icao_max": "H",
+      "rotaer": {
+        "aisweb_url": "https://aisweb.decea.mil.br/?codigo=SSLV&i=aerodromos",
+        "icao_consulta": "SSLV",
+        "tipo_instalacao_rotaer": "HELPN",
+        "utilizacao": "PRIV",
+        "operacao_iluminacao": "VFR L26",
+        "elevacao_texto": "73(239)",
+        "elevacao_m": 73,
+        "elevacao_ft": 239,
+        "plataforma": "05 - ( 20x20 CONC 4 t L30 )",
+        "peso_max_pouso_t": 4.0,
+        "fir": "SBRE",
+        "jurisdicao_atc": "CINDACTA 3",
+        "regulamentos_trafego_local": [
+          "PRB OPS de Helicópteros sem EQPT RDO em funcionamento;",
+          "Compulsória apresentação de PLN e suas respectivas atualizações a qualquer Sala AIS credenciada da FIR de origem ou à Sala AIS de Recife;",
+          "CTC compulsório com APP-Recife BFR TKOF."
+        ],
+        "regulamentos_locais_aerodromo": [],
+        "procedimentos_voo": [],
+        "informacao_adicional": [],
+        "dados_geograficos_administrativos": []
+      }
+    },
+    {
+      "icao": "SWLE",
+      "tipo_instalacao": "heliponto",
+      "nome": "Empresarial Alfred Nobel",
+      "cidade": "Recife",
+      "uf": "PE",
+      "ciad": "PE0056",
+      "rotaer_damdt": "D-AMDT 17/25",
+      "coordenadas": "08 03 53S/034 53 46W",
+      "classificacao_rotaer": "HELPN PRIV UTC-3 VFR L23, L26",
+      "elevacao_m_ft": "93 (305)",
+      "plataforma": "20 - ( 18x18 CONC 3t L30 )",
+      "peso_max_pouso_t": 3.0,
+      "fir": "SBRE",
+      "regulamentos_locais": [
+        "PRB OPS HEL sem RDO."
+      ],
+      "aliases": [
+        "alfred nobel",
+        "empresarial nobel",
+        "swle"
+      ],
+      "uso": "corporativo",
+      "categorias_aeronave": [
+        "helicoptero"
+      ],
+      "envergadura_icao_max": "H",
+      "rotaer": {
+        "aisweb_url": "https://aisweb.decea.mil.br/?codigo=SWLE&i=aerodromos",
+        "icao_consulta": "SWLE",
+        "tipo_instalacao_rotaer": "HELPN",
+        "utilizacao": "PRIV",
+        "operacao_iluminacao": "VFR L23 , L26",
+        "elevacao_texto": "93(305)",
+        "elevacao_m": 93,
+        "elevacao_ft": 305,
+        "plataforma": "20 - ( 18x18 CONC 3t L30 )",
+        "peso_max_pouso_t": 3.0,
+        "fir": "SBRE",
+        "jurisdicao_atc": "CINDACTA 3",
+        "regulamentos_trafego_local": [],
+        "regulamentos_locais_aerodromo": [
+          "PRB OPS HEL sem RDO."
+        ],
+        "procedimentos_voo": [],
+        "informacao_adicional": [],
+        "dados_geograficos_administrativos": []
+      }
+    },
+    {
+      "icao": "SN9F",
+      "tipo_instalacao": "heliponto",
+      "nome": "Heliforte",
+      "cidade": "Recife",
+      "uf": "PE",
+      "ciad": "PE0108",
+      "rotaer_damdt": "D-AMDT 21/26",
+      "coordenadas": "08 07 07.51S/034 54 55.50W",
+      "classificacao_rotaer": "HELPN PRIV UTC-3 VFR L26",
+      "elevacao_m_ft": "5 (16)",
+      "plataforma": "20 - ( 20x20 CONC 5t L30 , L34 )",
+      "peso_max_pouso_t": 5.0,
+      "fir": "SBRE",
+      "contato_operador": "(81) 98946-6463",
+      "regulamentos_locais": [
+        "PRB OPR de HEL sem RDO;"
+      ],
+      "aliases": [
+        "heliforte",
+        "sn9f"
+      ],
+      "uso": "operacional_privado",
+      "categorias_aeronave": [
+        "helicoptero"
+      ],
+      "envergadura_icao_max": "H",
+      "rotaer": {
+        "aisweb_url": "https://aisweb.decea.mil.br/?codigo=SN9F&i=aerodromos",
+        "icao_consulta": "SN9F",
+        "tipo_instalacao_rotaer": "HELPN",
+        "utilizacao": "PRIV",
+        "operacao_iluminacao": "VFR L26",
+        "elevacao_texto": "5(16)",
+        "elevacao_m": 5,
+        "elevacao_ft": 16,
+        "plataforma": "20 - ( 20x20 CONC 5t L30 , L34 )",
+        "peso_max_pouso_t": 5.0,
+        "fir": "SBRE",
+        "jurisdicao_atc": "CINDACTA 3",
+        "regulamentos_trafego_local": [],
+        "regulamentos_locais_aerodromo": [
+          "PRB OPR de HEL sem RDO;"
+        ],
+        "procedimentos_voo": [],
+        "informacao_adicional": [
+          "HANGARAGEM TEL DE CTC 81 98946-6463."
+        ],
+        "dados_geograficos_administrativos": []
+      }
+    },
+    {
+      "icao": "SNER",
+      "tipo_instalacao": "heliponto",
+      "nome": "Instituto RB",
+      "cidade": "Recife",
+      "uf": "PE",
+      "ciad": "PE0042",
+      "rotaer_damdt": "D-AMDT 34/20",
+      "coordenadas": "08 03 44S/034 57 50W",
+      "classificacao_rotaer": "HELPN PRIV UTC-3 HJ",
+      "elevacao_m_ft": "10 (33)",
+      "plataforma": "25 - ( 19x19 CONC 3t )",
+      "peso_max_pouso_t": 3.0,
+      "fir": "SBRE",
+      "regulamentos_locais": [
+        "COMPULSÓRIA A APRESENTAÇÃO DE PLN E SUAS ATUALIZAÇÕES ATRAVÉS DE TEL À SALA AIS CREDENCIADA",
+        "PRB OPR de HEL WO RDO.",
+        "CTC compulsório com o APP Recife BFR TKOF."
+      ],
+      "aliases": [
+        "instituto rb",
+        "sner"
+      ],
+      "uso": "institucional",
+      "categorias_aeronave": [
+        "helicoptero"
+      ],
+      "envergadura_icao_max": "H",
+      "rotaer": {
+        "aisweb_url": "https://aisweb.decea.mil.br/?codigo=SNER&i=aerodromos",
+        "icao_consulta": "SNER",
+        "tipo_instalacao_rotaer": "HELPN",
+        "utilizacao": "PRIV",
+        "operacao_iluminacao": "HJ",
+        "elevacao_texto": "10(33)",
+        "elevacao_m": 10,
+        "elevacao_ft": 33,
+        "plataforma": "25 - ( 19x19 CONC 3t )",
+        "peso_max_pouso_t": 3.0,
+        "fir": "SBRE",
+        "jurisdicao_atc": "CINDACTA 3",
+        "regulamentos_trafego_local": [
+          "COMPULSÓRIA A APRESENTAÇÃO DE PLN E SUAS ATUALIZAÇÕES ATRAVÉS DE TEL À SALA AIS CREDENCIADA",
+          "PRB OPR de HEL WO RDO.",
+          "CTC compulsório com o APP Recife BFR TKOF."
+        ],
+        "regulamentos_locais_aerodromo": [],
+        "procedimentos_voo": [],
+        "informacao_adicional": [],
+        "dados_geograficos_administrativos": []
+      }
+    },
+    {
+      "icao": "SNGE",
+      "tipo_instalacao": "heliponto",
+      "nome": "Ilha do Retiro",
+      "cidade": "Recife",
+      "uf": "PE",
+      "ciad": "PE0043",
+      "rotaer_damdt": "D-AMDT 51/20",
+      "coordenadas": "08 04 00S/034 54 05W",
+      "classificacao_rotaer": "HELPN PRIV UTC-3 VFR L26",
+      "elevacao_m_ft": "20 (66)",
+      "plataforma": "08 - ( 18x18 CONC 5.0t L30 )",
+      "peso_max_pouso_t": 5.0,
+      "fir": "SBRE",
+      "endereco_referencia": "Av. Beira Rio, nº 460 - PE",
+      "regulamentos_locais": [
+        "Compulsória apresentação de PLN e suas atualizações à Sala AIS de Recife.",
+        "CTC Compulsório APP-RECIFE BFR iniciar Taxi/Deslocamento.",
+        "PRB OPS de HEL WO RDO."
+      ],
+      "aliases": [
+        "ilha do retiro",
+        "snge",
+        "estadio ilha do retiro"
+      ],
+      "uso": "eventos",
+      "categorias_aeronave": [
+        "helicoptero"
+      ],
+      "envergadura_icao_max": "H",
+      "rotaer": {
+        "aisweb_url": "https://aisweb.decea.mil.br/?codigo=SNGE&i=aerodromos",
+        "icao_consulta": "SNGE",
+        "tipo_instalacao_rotaer": "HELPN",
+        "utilizacao": "PRIV",
+        "operacao_iluminacao": "VFR L26",
+        "elevacao_texto": "20(66)",
+        "elevacao_m": 20,
+        "elevacao_ft": 66,
+        "plataforma": "08 - ( 18x18 CONC 5.0t L30 )",
+        "peso_max_pouso_t": 5.0,
+        "fir": "SBRE",
+        "jurisdicao_atc": "CINDACTA 3",
+        "regulamentos_trafego_local": [
+          "Compulsória apresentação de PLN e suas atualizações à Sala AIS de Recife.",
+          "CTC Compulsório APP-RECIFE BFR iniciar Taxi/Deslocamento.",
+          "PRB OPS de HEL WO RDO."
+        ],
+        "regulamentos_locais_aerodromo": [],
+        "procedimentos_voo": [],
+        "informacao_adicional": [],
+        "dados_geograficos_administrativos": [
+          "Avenida Beira Rio, nº 460 - PE."
+        ]
+      }
+    },
+    {
+      "icao": "SNZM",
+      "tipo_instalacao": "heliponto",
+      "nome": "JCPM Trade Center",
+      "cidade": "Recife",
+      "uf": "PE",
+      "ciad": "PE0051",
+      "rotaer_damdt": "D-AMDT 20/25",
+      "coordenadas": "08 05 23S/034 52 55W",
+      "classificacao_rotaer": "HELPN PRIV UTC-3 VFR L23, L26",
+      "elevacao_m_ft": "86 (282)",
+      "plataforma": "13 - ( 20x20 CONC 4.0t L30 )",
+      "peso_max_pouso_t": 4.0,
+      "fir": "SBRE",
+      "regulamentos_locais": [
+        "PRB OPS de HEL WO RDO."
+      ],
+      "aliases": [
+        "jcpm",
+        "trade center",
+        "snzm"
+      ],
+      "uso": "corporativo",
+      "categorias_aeronave": [
+        "helicoptero"
+      ],
+      "envergadura_icao_max": "H",
+      "rotaer": {
+        "aisweb_url": "https://aisweb.decea.mil.br/?codigo=SNZM&i=aerodromos",
+        "icao_consulta": "SNZM",
+        "tipo_instalacao_rotaer": "HELPN",
+        "utilizacao": "PRIV",
+        "operacao_iluminacao": "VFR L23 , L26",
+        "elevacao_texto": "86(282)",
+        "elevacao_m": 86,
+        "elevacao_ft": 282,
+        "plataforma": "13 - ( 20x20 CONC 4.0t L30 )",
+        "peso_max_pouso_t": 4.0,
+        "fir": "SBRE",
+        "jurisdicao_atc": "CINDACTA 3",
+        "regulamentos_trafego_local": [],
+        "regulamentos_locais_aerodromo": [
+          "PRB OPS de HEL WO RDO."
+        ],
+        "procedimentos_voo": [],
+        "informacao_adicional": [],
+        "dados_geograficos_administrativos": []
+      }
+    },
+    {
+      "icao": "SSTT",
+      "tipo_instalacao": "heliponto",
+      "nome": "Lemon Motel",
+      "cidade": "Recife",
+      "uf": "PE",
+      "ciad": "PE0053",
+      "rotaer_damdt": "D-AMDT 20/25",
+      "coordenadas": "08 04 29S/034 54 19W",
+      "classificacao_rotaer": "HELPN PRIV UTC-3 VFR L23, L26",
+      "elevacao_m_ft": "4 (13)",
+      "plataforma": "27 - ( 18x18 CONC 3.0t L30 )",
+      "peso_max_pouso_t": 3.0,
+      "fir": "SBRE",
+      "regulamentos_locais": [
+        "PRB OPR de HEL WO RDO."
+      ],
+      "aliases": [
+        "lemon motel",
+        "sstt"
+      ],
+      "uso": "privado",
+      "categorias_aeronave": [
+        "helicoptero"
+      ],
+      "envergadura_icao_max": "H",
+      "rotaer": {
+        "aisweb_url": "https://aisweb.decea.mil.br/?codigo=SSTT&i=aerodromos",
+        "icao_consulta": "SSTT",
+        "tipo_instalacao_rotaer": "HELPN",
+        "utilizacao": "PRIV",
+        "operacao_iluminacao": "VFR L23 , L26",
+        "elevacao_texto": "4(13)",
+        "elevacao_m": 4,
+        "elevacao_ft": 13,
+        "plataforma": "27 - ( 18x18 CONC 3.0t L30 )",
+        "peso_max_pouso_t": 3.0,
+        "fir": "SBRE",
+        "jurisdicao_atc": "CINDACTA 3",
+        "regulamentos_trafego_local": [],
+        "regulamentos_locais_aerodromo": [],
+        "procedimentos_voo": [
+          "PRB OPR de HEL WO RDO."
+        ],
+        "informacao_adicional": [],
+        "dados_geograficos_administrativos": []
+      }
+    },
+    {
+      "icao": "SSUP",
+      "tipo_instalacao": "heliponto",
+      "nome": "Hospital Santa Joana",
+      "cidade": "Recife",
+      "uf": "PE",
+      "ciad": "PE0054",
+      "rotaer_damdt": "D-AMDT 20/25",
+      "coordenadas": "08 03 09S/034 53 53W",
+      "classificacao_rotaer": "HELPN PRIV UTC-3 VFR L26",
+      "elevacao_m_ft": "41 (135)",
+      "plataforma": "04 - ( 18x18 CONC 2t L30 )",
+      "peso_max_pouso_t": 2.0,
+      "fir": "SBRE",
+      "regulamentos_locais": [
+        "PRB OPR de HEL WO RDO."
+      ],
+      "aliases": [
+        "santa joana",
+        "hospital santa joana",
+        "ssup"
+      ],
+      "uso": "hospitalar",
+      "categorias_aeronave": [
+        "helicoptero"
+      ],
+      "envergadura_icao_max": "H",
+      "rotaer": {
+        "aisweb_url": "https://aisweb.decea.mil.br/?codigo=SSUP&i=aerodromos",
+        "icao_consulta": "SSUP",
+        "tipo_instalacao_rotaer": "HELPN",
+        "utilizacao": "PRIV",
+        "operacao_iluminacao": "VFR L26",
+        "elevacao_texto": "41(135)",
+        "elevacao_m": 41,
+        "elevacao_ft": 135,
+        "plataforma": "04 - ( 18x18 CONC 2t L30 )",
+        "peso_max_pouso_t": 2.0,
+        "fir": "SBRE",
+        "jurisdicao_atc": "CINDACTA 3",
+        "regulamentos_trafego_local": [],
+        "regulamentos_locais_aerodromo": [],
+        "procedimentos_voo": [
+          "PRB OPR de HEL WO RDO."
+        ],
+        "informacao_adicional": [],
+        "dados_geograficos_administrativos": []
+      }
+    },
+    {
+      "icao": "SJHB",
+      "tipo_instalacao": "heliponto",
+      "nome": "Real Hospital Português",
+      "cidade": "Recife",
+      "uf": "PE",
+      "ciad": "PE0036",
+      "rotaer_damdt": "D-AMDT 37/25",
+      "coordenadas": "08 03 51S/034 53 53W",
+      "classificacao_rotaer": "HELPN PRIV UTC-3 VFR L23, L26",
+      "elevacao_m_ft": "64 (210)",
+      "plataforma": "CIRCULAR 18M CONC 2t L30 , L34 )",
+      "peso_max_pouso_t": 2.0,
+      "fir": "SBRE",
+      "regulamentos_locais": [
+        "Os procedimentos de decolagem e aproximação devem ser realizados pelos setores circulares de 46° Norte (rumo verdadeiro central 360°) e 46° Sul (rumo verdadeiro central 180°).",
+        "CTC Compulsório APP-RECIFE antes de iniciar TKOF.",
+        "Compulsória apresentação de PLN e suas atualizações à Sala AIS de Recife."
+      ],
+      "aliases": [
+        "real hospital portugues",
+        "hospital portugues",
+        "sjhb",
+        "hrp"
+      ],
+      "uso": "hospitalar",
+      "categorias_aeronave": [
+        "helicoptero"
+      ],
+      "envergadura_icao_max": "H",
+      "rotaer": {
+        "aisweb_url": "https://aisweb.decea.mil.br/?codigo=SJHB&i=aerodromos",
+        "icao_consulta": "SJHB",
+        "tipo_instalacao_rotaer": "HELPN",
+        "utilizacao": "PRIV",
+        "operacao_iluminacao": "VFR L23 , L26",
+        "elevacao_texto": "64(210)",
+        "elevacao_m": 64,
+        "elevacao_ft": 210,
+        "plataforma": "CIRCULAR 18M CONC 2t L30 , L34 )",
+        "peso_max_pouso_t": 2.0,
+        "fir": "SBRE",
+        "jurisdicao_atc": "CINDACTA 3",
+        "regulamentos_trafego_local": [],
+        "regulamentos_locais_aerodromo": [],
+        "procedimentos_voo": [
+          "Os procedimentos de decolagem e aproximação devem ser realizados pelos setores circulares de 46° Norte (rumo verdadeiro central 360°) e 46° Sul (rumo verdadeiro central 180°).",
+          "CTC Compulsório APP-RECIFE antes de iniciar TKOF.",
+          "Compulsória apresentação de PLN e suas atualizações à Sala AIS de Recife."
+        ],
+        "informacao_adicional": [
+          "Dimensões circulares com 18M de diamêtro.",
+          "Proibida OPS HEL sem RDO."
+        ],
+        "dados_geograficos_administrativos": []
+      }
+    },
+    {
+      "icao": "SNHY",
+      "tipo_instalacao": "heliponto",
+      "nome": "Hospital Esperança",
+      "cidade": "Recife",
+      "uf": "PE",
+      "ciad": "PE0045",
+      "rotaer_damdt": "D-AMDT 41/25",
+      "coordenadas": "08 04 01.59S/034 53 43.17W",
+      "classificacao_rotaer": "HELPN PRIV UTC-3 VFR L23, L26",
+      "elevacao_m_ft": "53 (174)",
+      "plataforma": "05 - ( 18x18 CONC 2t L30 )",
+      "peso_max_pouso_t": 2.0,
+      "fir": "SBRE",
+      "regulamentos_locais": [
+        "Compulsória apresentação de PLN e suas atualizações à Sala AIS de Recife",
+        "CTC compulsório com o APP Recife BFR iniciar TKOF.",
+        "PRB OPS de HEL WO RDO."
+      ],
+      "aliases": [
+        "hospital esperanca",
+        "esperança",
+        "snhy"
+      ],
+      "uso": "hospitalar",
+      "categorias_aeronave": [
+        "helicoptero"
+      ],
+      "envergadura_icao_max": "H",
+      "rotaer": {
+        "aisweb_url": "https://aisweb.decea.mil.br/?codigo=SNHY&i=aerodromos",
+        "icao_consulta": "SNHY",
+        "tipo_instalacao_rotaer": "HELPN",
+        "utilizacao": "PRIV",
+        "operacao_iluminacao": "VFR L23 , L26",
+        "elevacao_texto": "53(174)",
+        "elevacao_m": 53,
+        "elevacao_ft": 174,
+        "plataforma": "05 - ( 18x18 CONC 2t L30 )",
+        "peso_max_pouso_t": 2.0,
+        "fir": "SBRE",
+        "jurisdicao_atc": "CINDACTA 3",
+        "regulamentos_trafego_local": [],
+        "regulamentos_locais_aerodromo": [
+          "Compulsória apresentação de PLN e suas atualizações à Sala AIS de Recife",
+          "CTC compulsório com o APP Recife BFR iniciar TKOF.",
+          "PRB OPS de HEL WO RDO."
+        ],
+        "procedimentos_voo": [],
+        "informacao_adicional": [],
+        "dados_geograficos_administrativos": []
+      }
+    },
+    {
+      "icao": "SNWN",
+      "tipo_instalacao": "heliponto",
+      "nome": "Alexandre Castro e Silva",
+      "cidade": "Recife",
+      "uf": "PE",
+      "ciad": "PE0050",
+      "rotaer_damdt": "D-AMDT 45/24",
+      "coordenadas": "08 06 42.49S/034 53 33.79W",
+      "classificacao_rotaer": "HELPN PRIV UTC-3 VFR L23, L26",
+      "elevacao_m_ft": "60 (197)",
+      "plataforma": "23 - ( 18x18 CONC 3t L30 )",
+      "peso_max_pouso_t": 3.0,
+      "fir": "SBRE",
+      "regulamentos_locais": [
+        "PRB OPS de ACFT WO RDO",
+        "CTC compulsório com o APP-Recife BFR iniciar TKOF."
+      ],
+      "aliases": [
+        "alexandre castro e silva",
+        "snwn"
+      ],
+      "uso": "privado",
+      "categorias_aeronave": [
+        "helicoptero"
+      ],
+      "envergadura_icao_max": "H",
+      "rotaer": {
+        "aisweb_url": "https://aisweb.decea.mil.br/?codigo=SNWN&i=aerodromos",
+        "icao_consulta": "SNWN",
+        "tipo_instalacao_rotaer": "HELPN",
+        "utilizacao": "PRIV",
+        "operacao_iluminacao": "VFR L23 , L26",
+        "elevacao_texto": "60(197)",
+        "elevacao_m": 60,
+        "elevacao_ft": 197,
+        "plataforma": "23 - ( 18x18 CONC 3t L30 )",
+        "peso_max_pouso_t": 3.0,
+        "fir": "SBRE",
+        "jurisdicao_atc": "CINDACTA 3",
+        "regulamentos_trafego_local": [],
+        "regulamentos_locais_aerodromo": [
+          "PRB OPS de ACFT WO RDO",
+          "CTC compulsório com o APP-Recife BFR iniciar TKOF."
+        ],
+        "procedimentos_voo": [],
+        "informacao_adicional": [
+          "Compulsório a apresentação de PLN e suas atualizações por meio de TEL/FAX à Sala AIS credenciada"
+        ],
+        "dados_geograficos_administrativos": []
+      }
+    }
+  ],
+  "ultima_sincronizacao_aisweb": "2026-11-28"
+}
