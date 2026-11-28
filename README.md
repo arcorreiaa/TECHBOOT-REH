@@ -13,6 +13,7 @@ Protótipo de assistente conversacional para **Rotas Especiais de Helicóptero (
 
 
 - Alysson Correia
+- Eduardo Cadiz
 
 ## Módulos do desafio
 
