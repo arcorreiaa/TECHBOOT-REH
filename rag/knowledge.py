@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List
 
-from rag.facilities import load_recife_bundle
+from rag.facilities import load_aerocopilot_heliports, load_recife_bundle
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "reh"
 
@@ -89,6 +89,21 @@ def build_rag_documents() -> List[Dict[str, str]]:
             f"Texto ROTAER: {regs}"
         )
         docs.append({"id": f"HP-{hp['icao']}", "text": body, "tma": "SBRF"})
+
+    for hp in load_aerocopilot_heliports():
+        docs.append(
+            {
+                "id": f"AC-HP-{hp['icao']}",
+                "text": (
+                    f"Heliponto {hp['icao']} — {hp['nome']}, "
+                    f"{hp['cidade']}/{hp['uf']}. "
+                    f"Elevação publicada: {hp['elevacao_ft']} ft. "
+                    f"Coordenadas WGS84: {hp['latitude']}, {hp['longitude']}. "
+                    f"Fonte: AeroCopilot, listagem pública de Pernambuco."
+                ),
+                "tma": "PE",
+            }
+        )
 
     for block in load_aerodromes_markdown().split("\n\n"):
         block = block.strip()

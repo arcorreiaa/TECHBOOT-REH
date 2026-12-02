@@ -98,6 +98,30 @@ class TestRehRouting(unittest.TestCase):
         self.assertIn("SJHB", r.resposta_usuario)
         self.assertGreaterEqual(r.nivel_confianca, 0.7)
 
+    def test_pernambuco_heliport_catalog_lists_statewide_source(self):
+        r = self._ask("quais helipontos existem em Pernambuco?")
+        self.assertIn("Helipontos em Pernambuco (PE) — 37 registros", r.resposta_usuario)
+        self.assertIn("SI6X", r.resposta_usuario)
+        self.assertIn("SNB6", r.resposta_usuario)
+        self.assertIn("AeroCopilot", r.resposta_usuario)
+        self.assertEqual(len(r.map_pins), 37)
+
+    def test_pernambuco_heliport_catalog_filters_by_city(self):
+        r = self._ask("quais helipontos existem em Ipojuca?")
+        self.assertIn("SDKS", r.resposta_usuario)
+        self.assertIn("SNQK", r.resposta_usuario)
+        self.assertNotIn("SI6X", r.resposta_usuario)
+        self.assertEqual(len(r.map_pins), 4)
+
+    def test_pernambuco_heliport_detail_uses_public_listing_fields(self):
+        r = self._ask("dados do heliponto SI6X")
+        self.assertIn("Cabo de Santo Agostinho/PE", r.resposta_usuario)
+        self.assertIn("23 ft", r.resposta_usuario)
+        self.assertIn("AeroCopilot", r.resposta_usuario)
+        self.assertNotIn("Coordenadas", r.resposta_usuario)
+        self.assertAlmostEqual(r.map_lat, -8.275556)
+        self.assertAlmostEqual(r.map_lon, -34.996667)
+
     def test_recife_hospital_filter(self):
         r = self._ask("hems hospital recife")
         self.assertIn("Hospital", r.resposta_usuario)

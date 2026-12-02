@@ -2,10 +2,12 @@
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any, Dict, List, Set
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "reh"
+AEROCOPILOT_HELIPADS_FILE = "helipontos_pernambuco_aerocopilot.json"
 
 _AVIATION_ALIASES: Dict[str, List[str]] = {
     "helicoptero": [
@@ -57,6 +59,63 @@ def load_recife_bundle() -> Dict[str, Any]:
         return json.load(f)
 
 
+def load_aerocopilot_heliports_bundle() -> Dict[str, Any]:
+    path = DATA_DIR / AEROCOPILOT_HELIPADS_FILE
+    with path.open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_aerocopilot_heliports() -> List[Dict[str, Any]]:
+    return load_aerocopilot_heliports_bundle()["helipontos"]
+
+
+def _normalize_facility_text(text: str) -> str:
+    normalized = unicodedata.normalize("NFKD", text.lower())
+    without_accents = "".join(
+        char for char in normalized if not unicodedata.combining(char)
+    )
+    return re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", without_accents)).strip()
+
+
+def is_pernambuco_query(text_lower: str) -> bool:
+    normalized = _normalize_facility_text(text_lower)
+    return "pernambuco" in normalized or bool(re.search(r"\bpe\b", normalized))
+
+
+def find_aerocopilot_heliport_in_text(
+    text_lower: str,
+) -> Dict[str, Any] | None:
+    normalized_query = _normalize_facility_text(text_lower)
+    for hp in load_aerocopilot_heliports():
+        if re.search(rf"\b{re.escape(hp['icao'].lower())}\b", normalized_query):
+            return hp
+        normalized_name = _normalize_facility_text(hp["nome"])
+        if normalized_name and normalized_name in normalized_query:
+            return hp
+    return None
+
+
+def matching_pernambuco_city(text_lower: str) -> str | None:
+    normalized_query = _normalize_facility_text(text_lower)
+    cities = {hp["cidade"] for hp in load_aerocopilot_heliports()}
+    for city in sorted(cities, key=len, reverse=True):
+        if _normalize_facility_text(city) in normalized_query:
+            return city
+    return None
+
+
+def filter_aerocopilot_heliports(city: str | None = None) -> List[Dict[str, Any]]:
+    heliports = load_aerocopilot_heliports()
+    if city is None:
+        return heliports
+    normalized_city = _normalize_facility_text(city)
+    return [
+        hp
+        for hp in heliports
+        if _normalize_facility_text(hp["cidade"]) == normalized_city
+    ]
+
+
 def is_recife_query(text_lower: str) -> bool:
     return any(h in text_lower for h in _RECIFE_HINTS) or bool(
         re.search(r"\b(sd|sn|sw|ss|sj)[a-z0-9]{2}\b", text_lower)
@@ -93,6 +152,10 @@ def wants_helipad_list(text_lower: str) -> bool:
             "preciso",
             "mostre",
             "mostra",
+            "liste",
+            "listar",
+            "pesquisar",
+            "buscar",
         )
     ) or "helipontos em" in text_lower
 
@@ -215,6 +278,44 @@ def format_heliport_list_markdown(helis: List[Dict[str, Any]], *, title: str) ->
         f"{table}\n\n"
         f"*Hospitais e HEMS aparecem primeiro. Para ficha completa (coords, plataforma, regulamentos), "
         f"pergunte pelo código — ex.: **SDEC** ou **Real Hospital Português**.*"
+    )
+
+
+def format_aerocopilot_heliport_detail(hp: Dict[str, Any]) -> str:
+    bundle = load_aerocopilot_heliports_bundle()
+    return (
+        f"### {hp['icao']} — {hp['nome']}\n\n"
+        f"- **Município/UF:** {hp['cidade']}/{hp['uf']}\n"
+        f"- **Elevação publicada:** {hp['elevacao_ft']} ft\n"
+        f"- **Fonte e ficha pública:** [AeroCopilot]({hp['url']})\n\n"
+        f"_Snapshot da listagem consultado em {bundle['capturado_em']}. "
+        "A listagem não fornece dados completos de operação, disponibilidade ou autorização. "
+        "Confirme informações vigentes em fontes aeronáuticas oficiais._"
+    )
+
+
+def format_aerocopilot_heliport_list(
+    heliports: List[Dict[str, Any]],
+    *,
+    title: str,
+) -> str:
+    bundle = load_aerocopilot_heliports_bundle()
+    rows = [
+        "| Código | Heliponto | Município | Elevação |",
+        "| --- | --- | --- | ---: |",
+    ]
+    for hp in sorted(heliports, key=lambda item: (item["cidade"], item["nome"])):
+        rows.append(
+            f"| [{hp['icao']}]({hp['url']}) | {hp['nome']} | "
+            f"{hp['cidade']} | {hp['elevacao_ft']} ft |"
+        )
+    return (
+        f"### {title} — {len(heliports)} registros\n\n"
+        + "\n".join(rows)
+        + f"\n\n_Fonte: [AeroCopilot — aeródromos de Pernambuco]({bundle['url']}). "
+        f"Snapshot de {bundle['capturado_em']}; os dados resumidos não confirmam "
+        "disponibilidade nem autorização de pouso. Consulte fontes aeronáuticas oficiais "
+        "antes de qualquer uso operacional._"
     )
 
 
