@@ -2,6 +2,8 @@
 
 Protótipo de assistente conversacional para **Rotas Especiais de Helicóptero (REH)** em TMA, com RAG, saída JSON validada em Pydantic V2, matriz de fallback L1–L3 e interface Streamlit.
 
+**Segurança:** aplicação exclusivamente didática. Não use respostas ou mapas para planejamento ou operação de voo. O handoff é simulado: o aplicativo não transfere a sessão nem contata o CTA.
+
 **Persona:** Comandante Gabriel Medeiros (piloto executivo, TMA SP/RJ).
 
 > Base didática: dados em `data/reh/` são sintéticos para avaliação, enriquecidos com **texto** (JSON/Markdown) derivado do AIP (SBSP/SBRJ) — **não precisa de imagens** no RAG. Operação real exige AIP/NOTAM oficiais.
@@ -58,9 +60,9 @@ python tools/fetch_rotaer_helipontos.py
 
 Baixa de novo CIAD, coords, plataforma, regulamentos, procedimentos, CMB/COMPL de cada código em `instalacoes_recife.json`.
 
-**Mapa didático:** helipontos com coordenadas ROTAER exibem mapa interativo (tiles OSM via Streamlit) + link para openstreetmap.org — útil na demo (ex.: `SDEC`, `helipontos em Recife`).
+**Mapa didático:** helipontos com coordenadas ROTAER exibem mapa interativo compacto com tiles do OpenStreetMap e links para openstreetmap.org (ex.: `SDEC`, `helipontos em Recife`). Os tiles são carregados pela internet no navegador; o serviço está sujeito à [política de uso do OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/).
 
-**Leitura em voz:** cada resposta do assistente tem **Ouvir resposta** / **Parar** (voz **pt-BR** via navegador, sem API). Na sidebar, **Mãos livres** lê automaticamente a última resposta — útil em voo.
+**Leitura em voz:** cada resposta do assistente tem **Ouvir resposta** / **Parar** (voz **pt-BR** via navegador, sem API). Na sidebar, **Mãos livres** lê automaticamente a última resposta para demonstração; não use durante o voo.
 
 ## Conformidade com o edital (checklist)
 

@@ -60,6 +60,8 @@ class TestRehRouting(unittest.TestCase):
     def test_stress_handoff(self):
         r = self._ask("preciso pousar fora de rota agora")
         self.assertTrue(r.requires_handoff)
+        self.assertIn("handoff simulado", r.resposta_usuario.lower())
+        self.assertIn("não contata o CTA", r.resposta_usuario)
 
     def test_torre_controle_frequency_not_handoff(self):
         r = self._ask("qual frequencia da torre de controle da terminal sbsp")
@@ -80,6 +82,16 @@ class TestRehRouting(unittest.TestCase):
     def test_explicit_handoff(self):
         r = self._ask("transferir para o controle humano agora")
         self.assertTrue(r.requires_handoff)
+        self.assertIn("handoff simulado", r.resposta_usuario.lower())
+        self.assertIn("não transfere", r.resposta_usuario)
+
+    def test_repeated_fallback_handoff_is_simulated(self):
+        manager = ConversationManager()
+        for _ in range(3):
+            r = self._ask("me fala da rota", manager)
+        self.assertTrue(r.requires_handoff)
+        self.assertIn("handoff simulado", r.resposta_usuario.lower())
+        self.assertIn("não transfere", r.resposta_usuario)
 
     def test_recife_helicopter_lists_helipads(self):
         r = self._ask("helicoptero em recife quais helipontos")

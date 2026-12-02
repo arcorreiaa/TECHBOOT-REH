@@ -23,6 +23,13 @@ from ui.maps import render_map_from_payload
 from ui.tts import render_tts_controls
 
 
+RESPONSE_WARNING = "Dados didáticos: não use esta resposta para planejamento ou operação de voo."
+HANDOFF_WARNING = (
+    "Handoff simulado: nenhuma transferência foi realizada e o CTA não foi contatado "
+    "por este aplicativo."
+)
+
+
 def main() -> None:
     st.set_page_config(
         page_title="REH Assistant — ENGSW01",
@@ -32,6 +39,11 @@ def main() -> None:
     st.title("🚁 REH Assistant")
     st.caption(
         "Assistente conversacional para Rotas Especiais de Helicóptero (RAG + JSON Pydantic + Fallback L1–L3)"
+    )
+    st.warning(
+        "Protótipo acadêmico com dados didáticos, possivelmente incompletos ou desatualizados. "
+        "Não use as respostas ou os mapas para planejar ou realizar voos. "
+        "O aplicativo não contata o CTA nem realiza transferência real."
     )
 
     if "messages" not in st.session_state:
@@ -65,10 +77,10 @@ def main() -> None:
         st.session_state.maos_livres_tts = st.toggle(
             "Mãos livres — ouvir resposta ao chegar",
             value=st.session_state.maos_livres_tts,
-            help="Síntese de voz no navegador (pt-BR). Útil em voo sem ler a tela.",
+            help="Síntese de voz no navegador (pt-BR), apenas para demonstração.",
         )
         if st.session_state.handoff:
-            st.error("HANDOFF — CTA")
+            st.error(HANDOFF_WARNING)
         else:
             st.success("Sessão ativa")
 
@@ -84,15 +96,22 @@ def main() -> None:
     last_idx = len(st.session_state.messages) - 1
     for i, msg in enumerate(st.session_state.messages):
         with st.chat_message(msg["role"]):
+            is_handoff = msg.get("json_out", {}).get("requires_handoff", False)
+            if msg["role"] == "assistant" and is_handoff:
+                st.error(HANDOFF_WARNING)
             st.markdown(msg["content"])
             if msg["role"] == "assistant":
+                st.caption(RESPONSE_WARNING)
                 autoplay = (
                     st.session_state.maos_livres_tts
                     and st.session_state.pending_tts_autoplay
                     and i == last_idx
                 )
+                speech = f"{msg['content']}\n\n{RESPONSE_WARNING}"
+                if is_handoff:
+                    speech += f"\n\n{HANDOFF_WARNING}"
                 render_tts_controls(
-                    msg["content"],
+                    speech,
                     component_key=f"msg-{i}",
                     autoplay=autoplay,
                 )
@@ -107,7 +126,7 @@ def main() -> None:
 
     if prompt := st.chat_input("Mensagem (REH, meteo, ou qualquer pergunta — ex.: olá, Visual Norte SBSP)..."):
         if st.session_state.handoff:
-            st.warning("Handoff ativo — use canal humano / CTA.")
+            st.warning(HANDOFF_WARNING)
             return
 
         st.session_state.messages.append({"role": "user", "content": prompt})
@@ -130,7 +149,7 @@ def main() -> None:
 
         display = response.resposta_usuario
         if response.requires_handoff:
-            display += "\n\n**[L3 HANDOFF → Controle de Tráfego Aéreo]**"
+            display += "\n\n**[L3 — Handoff simulado]**"
 
         st.session_state.messages.append(
             {"role": "assistant", "content": display, "json_out": payload}
