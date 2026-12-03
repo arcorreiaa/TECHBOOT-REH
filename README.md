@@ -1,6 +1,6 @@
 # REH Assistant: assistente conversacional para Rotas Especiais de Helicóptero
 
-Projeto final da disciplina **ENGSW01 – NLP + Chatbots**, Pós-graduação em Engenharia de Software, IA e IoT (ESUDA). Professor: **Cloves Rocha**.
+Somos a equipe que desenvolveu este projeto final da disciplina **ENGSW01 – NLP + Chatbots**, na Pós-graduação em Engenharia de Software, IA e IoT (ESUDA), com o professor **Cloves Rocha**.
 
 ## Discentes
 
@@ -12,7 +12,7 @@ Projeto final da disciplina **ENGSW01 – NLP + Chatbots**, Pós-graduação em 
 
 ## O que o desafio pede
 
-Construir um assistente conversacional com RAG (Retrieval-Augmented Generation) que oriente pilotos sobre as Rotas Especiais de Helicóptero (REH) de uma Área de Controle Terminal (TMA), sem inventar informação operacional. A avaliação é dividida em quatro módulos:
+O professor nos pediu para construir um assistente conversacional com RAG (Retrieval-Augmented Generation) que oriente pilotos sobre as Rotas Especiais de Helicóptero (REH) de uma Área de Controle Terminal (TMA), sem inventar informação operacional. A avaliação é dividida em quatro módulos:
 
 | Módulo | Entrega | Peso |
 | --- | --- | --- |
@@ -21,23 +21,23 @@ Construir um assistente conversacional com RAG (Retrieval-Augmented Generation) 
 | M3 – Aplicação | Interface de chat, saída JSON validada com Pydantic V2 e gestão de contexto por janela deslizante de tokens | 3,0 |
 | M4 – Repositório e pitch | Repositório organizado (README, `requirements.txt`, scripts modulares) e apresentação de 10 minutos com demo de jailbreak e fallback | 2,0 |
 
-## O problema e a proposta
+## O problema e a nossa proposta
 
 **Problema.** Para voar uma REH, o piloto precisa saber corredor, altitude autorizada, pontos de notificação e restrições meteorológicas. Essas informações estão espalhadas em cartas e publicações aeronáuticas (AIP, ROTAER, AISWEB/DECEA), e consultá-las durante o planejamento é lento e sujeito a erro. Nesse domínio, uma resposta inventada é um risco de segurança.
 
-**Proposta.** Um assistente que responde em linguagem natural, mas só afirma fatos operacionais presentes na base indexada. Cada resposta sai em JSON estruturado (corredor, altitude, pontos de notificação, restrições, nível de confiança, necessidade de handoff) e validada com Pydantic. Quando a pergunta é ambígua, o assistente pede esclarecimento (L1) ou oferece um menu fechado de corredores (L2). Em emergência, pouso fora de rota, tentativa de jailbreak ou pedido explícito de atendimento humano, encerra a automação e sinaliza o handoff para o controle (L3).
+**Nossa proposta.** Desenvolvemos um assistente que responde em linguagem natural, mas só afirma fatos operacionais presentes na base que indexamos. Cada resposta sai em JSON estruturado (corredor, altitude, pontos de notificação, restrições, nível de confiança, necessidade de handoff) e validada com Pydantic. Quando a pergunta é ambígua, o assistente pede esclarecimento (L1) ou oferece um menu fechado de corredores (L2). Em emergência, pouso fora de rota, tentativa de jailbreak ou pedido explícito de atendimento humano, encerra a automação e sinaliza o handoff para o controle (L3).
 
-**Persona.** Comandante Gabriel Medeiros, piloto executivo que opera nas TMA de São Paulo e Rio de Janeiro e precisa de respostas curtas, exatas e com a fonte indicada. A base também cobre helipontos de Recife e de Pernambuco.
+**Persona.** Projetamos o assistente para o Comandante Gabriel Medeiros, piloto executivo que opera nas TMA de São Paulo e Rio de Janeiro e precisa de respostas curtas, exatas e com a fonte indicada. Também incluímos na base os helipontos de Recife e de Pernambuco.
 
 ## Aviso de uso
 
-Aplicação exclusivamente didática. As respostas e os mapas não devem ser usados para planejamento ou operação de voo. O handoff é simulado: o aplicativo não transfere a sessão nem contata o CTA.
+Construímos esta aplicação com fins exclusivamente didáticos. As respostas e os mapas não devem ser usados para planejamento ou operação de voo. O handoff é simulado: o aplicativo não transfere a sessão nem contata o CTA.
 
-Os dados em `data/reh/` são sintéticos para avaliação, enriquecidos com **texto** (JSON/Markdown) derivado do AIP (SBSP/SBRJ); o RAG não depende de imagens. Uma operação real exige AIP e NOTAM oficiais.
+Os dados em `data/reh/` são sintéticos e foram criados por nós para avaliação, enriquecidos com **texto** (JSON/Markdown) derivado do AIP (SBSP/SBRJ); o RAG não depende de imagens. Uma operação real exige AIP e NOTAM oficiais.
 
 **Fontes indexadas:** `corredores.json`, `aerodromos.json`, `instalacoes_recife.json`, `helipontos_pernambuco_aerocopilot.json`, `aerodromos_operacionais.md`, `regulamentacao_reh.md` (dados didáticos ROTAER/AISWEB e snapshot da listagem pública AeroCopilot).
 
-O snapshot `helipontos_pernambuco_aerocopilot.json` registra os 37 helipontos exibidos na página pública de Pernambuco, com código, nome, município, elevação, coordenadas WGS84 e link para a ficha do AeroCopilot. Exemplos de perguntas no chat: **“quais helipontos existem em Pernambuco?”**, **“quais helipontos existem em Ipojuca?”**, **“dados do heliponto SI6X”** e **“onde fica SI6X?”**. Listas estaduais e municipais e consultas individuais exibem o mapa didático do OpenStreetMap. A cópia é estática, capturada em 02/12/2026; a listagem resumida não confirma disponibilidade ou autorização de pouso e não substitui dados aeronáuticos oficiais vigentes.
+No snapshot `helipontos_pernambuco_aerocopilot.json`, registramos os 37 helipontos exibidos na página pública de Pernambuco, com código, nome, município, elevação, coordenadas WGS84 e link para a ficha do AeroCopilot. Exemplos de perguntas no chat: **“quais helipontos existem em Pernambuco?”**, **“quais helipontos existem em Ipojuca?”**, **“dados do heliponto SI6X”** e **“onde fica SI6X?”**. Listas estaduais e municipais e consultas individuais exibem o mapa didático do OpenStreetMap. Capturamos essa cópia estática em 02/12/2026; a listagem resumida não confirma disponibilidade ou autorização de pouso e não substitui dados aeronáuticos oficiais vigentes.
 
 ## Módulos do desafio
 
@@ -60,11 +60,11 @@ cp .env.example .env    # GROQ_API_KEY (grátis) e/ou OPENAI_API_KEY
 streamlit run app.py --server.port 8503
 ```
 
-Abra o navegador em `http://localhost:8503`. Na barra lateral: tokens podados, fallbacks, motor LLM.
+Depois, basta abrir o navegador em `http://localhost:8503`. Na barra lateral, mostramos os tokens podados, os fallbacks e o motor LLM em uso.
 
 **Demo sem crédito OpenAI:** o motor local responde cumprimentos e perguntas gerais; consultas REH usam RAG + árvore de decisão. Com chave e crédito válidos, o LLM enriquece respostas genéricas e operacionais.
 
-**Erro 429 da OpenAI** = conta sem **crédito/saldo** (não é limite de tokens do projeto). Para a entrega, o protótipo **não depende** de LLM pago: RAG + fallbacks + conversa local cobrem a demo. Como LLM gratuito opcional, é possível usar [Groq](https://console.groq.com) (camada free) ou [Google AI Studio](https://aistudio.google.com) (Gemini) configurando a chave no `.env` — integração extra, não obrigatória no edital.
+**Erro 429 da OpenAI** = conta sem **crédito/saldo** (não é limite de tokens do projeto). Para a entrega, fizemos o protótipo **não depender** de LLM pago: RAG + fallbacks + conversa local cobrem a demo. Como LLM gratuito opcional, é possível usar [Groq](https://console.groq.com) (camada free) ou [Google AI Studio](https://aistudio.google.com) (Gemini) configurando a chave no `.env` — integração extra, não obrigatória no edital.
 
 ### Testes automatizados
 
@@ -80,7 +80,7 @@ source .venv/bin/activate
 python tools/fetch_rotaer_helipontos.py
 ```
 
-Baixa de novo CIAD, coords, plataforma, regulamentos, procedimentos, CMB/COMPL de cada código em `instalacoes_recife.json`.
+O script baixa de novo CIAD, coords, plataforma, regulamentos, procedimentos, CMB/COMPL de cada código em `instalacoes_recife.json`.
 
 **Mapa didático:** helipontos com coordenadas ROTAER ou do snapshot AeroCopilot exibem mapa interativo com tiles do OpenStreetMap e links para openstreetmap.org (ex.: `SDEC`, `SI6X`, `helipontos em Recife` ou `helipontos em Pernambuco`). As coordenadas AeroCopilot vêm das fichas públicas individuais. Os tiles são carregados pela internet no navegador; o serviço está sujeito à [política de uso do OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/).
 
@@ -103,7 +103,7 @@ Baixa de novo CIAD, coords, plataforma, regulamentos, procedimentos, CMB/COMPL d
 | Repositório GitHub da equipe                 | OK — este repositório (convite ao professor pendente) |
 | Pitch 10 min (demo, jailbreak, fallback)     | Em preparação — roteiro de demo em `docs/matriz_fallback.md` |
 
-**Não é 100% automático:** a base em `data/reh/` é **protótipo didático** (não cartas ICAO/AIP reais). O edital pede *protótipo*; para operação real entrariam PDFs oficiais no mesmo pipeline.
+**Não é 100% automático:** montamos a base em `data/reh/` como **protótipo didático** (não cartas ICAO/AIP reais). O edital pede *protótipo*; para operação real, incluiríamos os PDFs oficiais no mesmo pipeline.
 
 **Segurança:** o arquivo `.env` não deve ser versionado. Em caso de exposição de chave, ela deve ser revogada e substituída no painel do provedor.
 
@@ -133,8 +133,8 @@ data/reh/           → base de conhecimento
 
 ## Relação com o fork da disciplina
 
-O repositório `ENGSW01_NLP_Chatbots` contém o **TechBot** de aula. Este projeto **adapta o mesmo padrão** ao domínio aeronáutico REH, conforme o desafio final.
+O repositório `ENGSW01_NLP_Chatbots` contém o **TechBot** visto em aula. Neste projeto, **adaptamos o mesmo padrão** ao domínio aeronáutico REH, conforme o desafio final.
 
 ## Licença / uso acadêmico
 
-Projeto para entrega da disciplina ENGSW01 — Esuda.
+Projeto que desenvolvemos para entrega na disciplina ENGSW01 — Esuda.
