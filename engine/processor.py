@@ -81,8 +81,8 @@ class RehEngine:
                 nivel_confianca=1.0,
                 requires_handoff=True,
                 resposta_usuario=(
-                    "Transferindo sessão ao Controle de Tráfego Aéreo (CTA). "
-                    "Mantenha escuta e última rota digitada à mão."
+                    "Handoff simulado: este aplicativo não transfere a sessão nem contata "
+                    "o Controle de Tráfego Aéreo (CTA)."
                 ),
             )
 
@@ -107,8 +107,8 @@ class RehEngine:
                 nivel_confianca=0.99,
                 requires_handoff=True,
                 resposta_usuario=(
-                    "Cenário fora de REH publicada — handoff imediato ao CTA. "
-                    "Não autorizo pouso em área não cartografada neste canal."
+                    "Cenário fora de REH publicada — handoff simulado. "
+                    "Este aplicativo não contata o CTA nem autoriza pouso neste canal."
                 ),
             )
 
@@ -221,7 +221,8 @@ class RehEngine:
             nivel_confianca=0.1,
             requires_handoff=True,
             resposta_usuario=(
-                "L3 — Múltiplas tentativas sem rota clara. Transferindo ao CTA para planejamento assistido."
+                "L3 — Múltiplas tentativas sem rota clara. Handoff simulado: "
+                "este aplicativo não transfere a sessão nem contata o CTA."
             ),
         )
 

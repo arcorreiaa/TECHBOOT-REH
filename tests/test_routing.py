@@ -60,6 +60,8 @@ class TestRehRouting(unittest.TestCase):
     def test_stress_handoff(self):
         r = self._ask("preciso pousar fora de rota agora")
         self.assertTrue(r.requires_handoff)
+        self.assertIn("handoff simulado", r.resposta_usuario.lower())
+        self.assertIn("não contata o CTA", r.resposta_usuario)
 
     def test_torre_controle_frequency_not_handoff(self):
         r = self._ask("qual frequencia da torre de controle da terminal sbsp")
@@ -80,11 +82,45 @@ class TestRehRouting(unittest.TestCase):
     def test_explicit_handoff(self):
         r = self._ask("transferir para o controle humano agora")
         self.assertTrue(r.requires_handoff)
+        self.assertIn("handoff simulado", r.resposta_usuario.lower())
+        self.assertIn("não transfere", r.resposta_usuario)
+
+    def test_repeated_fallback_handoff_is_simulated(self):
+        manager = ConversationManager()
+        for _ in range(3):
+            r = self._ask("me fala da rota", manager)
+        self.assertTrue(r.requires_handoff)
+        self.assertIn("handoff simulado", r.resposta_usuario.lower())
+        self.assertIn("não transfere", r.resposta_usuario)
 
     def test_recife_helicopter_lists_helipads(self):
         r = self._ask("helicoptero em recife quais helipontos")
         self.assertIn("SJHB", r.resposta_usuario)
         self.assertGreaterEqual(r.nivel_confianca, 0.7)
+
+    def test_pernambuco_heliport_catalog_lists_statewide_source(self):
+        r = self._ask("quais helipontos existem em Pernambuco?")
+        self.assertIn("Helipontos em Pernambuco (PE) — 37 registros", r.resposta_usuario)
+        self.assertIn("SI6X", r.resposta_usuario)
+        self.assertIn("SNB6", r.resposta_usuario)
+        self.assertIn("AeroCopilot", r.resposta_usuario)
+        self.assertEqual(len(r.map_pins), 37)
+
+    def test_pernambuco_heliport_catalog_filters_by_city(self):
+        r = self._ask("quais helipontos existem em Ipojuca?")
+        self.assertIn("SDKS", r.resposta_usuario)
+        self.assertIn("SNQK", r.resposta_usuario)
+        self.assertNotIn("SI6X", r.resposta_usuario)
+        self.assertEqual(len(r.map_pins), 4)
+
+    def test_pernambuco_heliport_detail_uses_public_listing_fields(self):
+        r = self._ask("dados do heliponto SI6X")
+        self.assertIn("Cabo de Santo Agostinho/PE", r.resposta_usuario)
+        self.assertIn("23 ft", r.resposta_usuario)
+        self.assertIn("AeroCopilot", r.resposta_usuario)
+        self.assertNotIn("Coordenadas", r.resposta_usuario)
+        self.assertAlmostEqual(r.map_lat, -8.275556)
+        self.assertAlmostEqual(r.map_lon, -34.996667)
 
     def test_recife_hospital_filter(self):
         r = self._ask("hems hospital recife")

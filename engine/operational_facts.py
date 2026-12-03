@@ -6,12 +6,18 @@ from typing import Any, Dict, List, Optional
 from engine.intent import is_radio_frequency_query
 from rag.facilities import (
     detect_aircraft_filters,
+    filter_aerocopilot_heliports,
     filter_recife_installations,
+    find_aerocopilot_heliport_in_text,
     find_heliport_in_text,
+    format_aerocopilot_heliport_detail,
+    format_aerocopilot_heliport_list,
     format_heliport_detail,
     format_heliport_list_markdown,
+    is_pernambuco_query,
     is_recife_query,
     load_recife_bundle,
+    matching_pernambuco_city,
     wants_helipad_list,
     wants_hospital_only,
 )
@@ -239,7 +245,23 @@ def answer_single_heliport(
 ) -> Optional[RehResponseSchema]:
     hp = find_heliport_in_text(user_text.lower())
     if not hp:
-        return None
+        hp = find_aerocopilot_heliport_in_text(user_text.lower())
+        if not hp:
+            return None
+        body = format_aerocopilot_heliport_detail(hp)
+        geo = coords_for_heliport(hp)
+        if not geo:
+            return _response(body, hp["icao"], 0.84)
+        lat, lon, label = geo
+        body += "\n\n_Mapa de localização OpenStreetMap abaixo (didático)._"
+        return _response(
+            body,
+            hp["icao"],
+            0.84,
+            map_lat=lat,
+            map_lon=lon,
+            map_label=label,
+        )
     body = format_heliport_detail(hp)
     raw = (hp.get("coordenadas") or (hp.get("rotaer") or {}).get("coordenadas") or "")
     if raw:
@@ -261,6 +283,38 @@ def answer_single_heliport(
             map_label=label,
         )
     return _response(body, hp["icao"], 0.93)
+
+
+def answer_aerocopilot_heliports(
+    user_text: str,
+    retriever: RehRetriever,
+    last_tma: Optional[str],
+) -> Optional[RehResponseSchema]:
+    text_lower = user_text.lower()
+    if not wants_helipad_list(text_lower):
+        return None
+
+    city = matching_pernambuco_city(text_lower)
+    statewide = is_pernambuco_query(text_lower)
+    if not statewide and (city is None or city.lower() == "recife"):
+        return None
+
+    heliports = filter_aerocopilot_heliports(city=None if statewide else city)
+    title = (
+        "Helipontos em Pernambuco (PE)"
+        if statewide
+        else f"Helipontos em {city}/PE"
+    )
+    pins = build_map_pins(heliports)
+    body = format_aerocopilot_heliport_list(heliports, title=title)
+    if pins:
+        body += f"\n\n**Mapa:** {len(pins)} helipontos com coordenadas WGS84 abaixo."
+    return _response(
+        body,
+        "PE",
+        0.84,
+        map_pins=pins,
+    )
 
 
 def answer_recife_installations(
@@ -348,6 +402,7 @@ def try_operational_fact(
         answer_landing_clearance,
         answer_runway_query,
         answer_radio_frequency,
+        answer_aerocopilot_heliports,
         answer_recife_installations,
     ):
         out = fn(user_text, retriever, last_tma)

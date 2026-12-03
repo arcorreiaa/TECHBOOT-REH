@@ -1,6 +1,7 @@
 """Converte coordenadas ROTAER (graus-minutos) para decimal — mapas OSM/Streamlit."""
 
 import re
+from math import isfinite
 from typing import Any, Dict, List, Optional, Tuple
 
 _PAIR_SPLIT = re.compile(r"\s*/\s*")
@@ -43,6 +44,20 @@ def parse_rotaer_coordinates(text: str) -> Optional[Tuple[float, float]]:
 
 
 def coords_for_heliport(hp: Dict[str, Any]) -> Optional[Tuple[float, float, str]]:
+    latitude = hp.get("latitude")
+    longitude = hp.get("longitude")
+    if (
+        isinstance(latitude, (int, float))
+        and not isinstance(latitude, bool)
+        and isinstance(longitude, (int, float))
+        and not isinstance(longitude, bool)
+    ):
+        lat = float(latitude)
+        lon = float(longitude)
+        if isfinite(lat) and isfinite(lon) and -90 <= lat <= 90 and -180 <= lon <= 180:
+            label = f"{hp.get('icao', '')} — {hp.get('nome', '')}"
+            return lat, lon, label
+
     r = hp.get("rotaer") or {}
     raw = hp.get("coordenadas") or r.get("coordenadas")
     if not raw:

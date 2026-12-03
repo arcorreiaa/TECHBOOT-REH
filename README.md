@@ -2,11 +2,15 @@
 
 Protótipo de assistente conversacional para **Rotas Especiais de Helicóptero (REH)** em TMA, com RAG, saída JSON validada em Pydantic V2, matriz de fallback L1–L3 e interface Streamlit.
 
+**Segurança:** aplicação exclusivamente didática. Não use respostas ou mapas para planejamento ou operação de voo. O handoff é simulado: o aplicativo não transfere a sessão nem contata o CTA.
+
 **Persona:** Comandante Gabriel Medeiros (piloto executivo, TMA SP/RJ).
 
 > Base didática: dados em `data/reh/` são sintéticos para avaliação, enriquecidos com **texto** (JSON/Markdown) derivado do AIP (SBSP/SBRJ) — **não precisa de imagens** no RAG. Operação real exige AIP/NOTAM oficiais.
 
-**Fontes indexadas:** `corredores.json`, `aerodromos.json`, `instalacoes_recife.json`, `aerodromos_operacionais.md`, `regulamentacao_reh.md` (cópia didática ROTAER/AISWEB — sem API).
+**Fontes indexadas:** `corredores.json`, `aerodromos.json`, `instalacoes_recife.json`, `helipontos_pernambuco_aerocopilot.json`, `aerodromos_operacionais.md`, `regulamentacao_reh.md` (dados didáticos ROTAER/AISWEB e snapshot da listagem pública AeroCopilot).
+
+O snapshot `helipontos_pernambuco_aerocopilot.json` registra os 37 helipontos exibidos na página pública de Pernambuco, com código, nome, município, elevação, coordenadas WGS84 e link para a ficha do AeroCopilot. No chat, consulte com perguntas como **“quais helipontos existem em Pernambuco?”**, **“quais helipontos existem em Ipojuca?”**, **“dados do heliponto SI6X”** ou **“onde fica SI6X?”**. Listas estaduais e municipais e consultas individuais exibem o mapa didático do OpenStreetMap. É uma cópia estática capturada em 02/12/2026; a listagem resumida não confirma disponibilidade ou autorização de pouso e não substitui dados aeronáuticos oficiais vigentes.
 
 ## Equipe
 
@@ -58,9 +62,9 @@ python tools/fetch_rotaer_helipontos.py
 
 Baixa de novo CIAD, coords, plataforma, regulamentos, procedimentos, CMB/COMPL de cada código em `instalacoes_recife.json`.
 
-**Mapa didático:** helipontos com coordenadas ROTAER exibem mapa interativo (tiles OSM via Streamlit) + link para openstreetmap.org — útil na demo (ex.: `SDEC`, `helipontos em Recife`).
+**Mapa didático:** helipontos com coordenadas ROTAER ou do snapshot AeroCopilot exibem mapa interativo com tiles do OpenStreetMap e links para openstreetmap.org (ex.: `SDEC`, `SI6X`, `helipontos em Recife` ou `helipontos em Pernambuco`). As coordenadas AeroCopilot vêm das fichas públicas individuais. Os tiles são carregados pela internet no navegador; o serviço está sujeito à [política de uso do OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/).
 
-**Leitura em voz:** cada resposta do assistente tem **Ouvir resposta** / **Parar** (voz **pt-BR** via navegador, sem API). Na sidebar, **Mãos livres** lê automaticamente a última resposta — útil em voo.
+**Leitura em voz:** cada resposta do assistente tem **Ouvir resposta** / **Parar** (voz **pt-BR** via navegador, sem API). Na sidebar, **Mãos livres** lê automaticamente a última resposta para demonstração; não use durante o voo.
 
 ## Conformidade com o edital (checklist)
 
