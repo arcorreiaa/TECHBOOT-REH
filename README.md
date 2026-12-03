@@ -1,23 +1,43 @@
-# REH Assistant — Desafio Final ENGSW01
+# REH Assistant: assistente conversacional para Rotas Especiais de Helicóptero
 
-Protótipo de assistente conversacional para **Rotas Especiais de Helicóptero (REH)** em TMA, com RAG, saída JSON validada em Pydantic V2, matriz de fallback L1–L3 e interface Streamlit.
+Projeto final da disciplina **ENGSW01 – NLP + Chatbots**, Pós-graduação em Engenharia de Software, IA e IoT (ESUDA). Professor: **Cloves Rocha**.
 
-**Segurança:** aplicação exclusivamente didática. Não use respostas ou mapas para planejamento ou operação de voo. O handoff é simulado: o aplicativo não transfere a sessão nem contata o CTA.
+## Discentes
 
-**Persona:** Comandante Gabriel Medeiros (piloto executivo, TMA SP/RJ).
+| Nome | GitHub |
+| --- | --- |
+| Alysson Correia | [@arcorreiaa](https://github.com/arcorreiaa) |
+| Eduardo Cadiz | [@educadiz](https://github.com/educadiz) |
+| Luís Felipe | [@lip3bit](https://github.com/lip3bit) |
 
-> Base didática: dados em `data/reh/` são sintéticos para avaliação, enriquecidos com **texto** (JSON/Markdown) derivado do AIP (SBSP/SBRJ) — **não precisa de imagens** no RAG. Operação real exige AIP/NOTAM oficiais.
+## O que o desafio pede
+
+Construir um assistente conversacional com RAG (Retrieval-Augmented Generation) que oriente pilotos sobre as Rotas Especiais de Helicóptero (REH) de uma Área de Controle Terminal (TMA), sem inventar informação operacional. A avaliação é dividida em quatro módulos:
+
+| Módulo | Entrega | Peso |
+| --- | --- | --- |
+| M1 – Especificação | Prompt de sistema em 5 partes canônicas, árvore de decisão e matriz de fallback L1/L2/L3 (L3 = transferência para o controle humano) | 2,5 |
+| M2 – Base de conhecimento e RAG | Base documental das REH com busca semântica e zero alucinação | 2,5 |
+| M3 – Aplicação | Interface de chat, saída JSON validada com Pydantic V2 e gestão de contexto por janela deslizante de tokens | 3,0 |
+| M4 – Repositório e pitch | Repositório organizado (README, `requirements.txt`, scripts modulares) e apresentação de 10 minutos com demo de jailbreak e fallback | 2,0 |
+
+## O problema e a proposta
+
+**Problema.** Para voar uma REH, o piloto precisa saber corredor, altitude autorizada, pontos de notificação e restrições meteorológicas. Essas informações estão espalhadas em cartas e publicações aeronáuticas (AIP, ROTAER, AISWEB/DECEA), e consultá-las durante o planejamento é lento e sujeito a erro. Nesse domínio, uma resposta inventada é um risco de segurança.
+
+**Proposta.** Um assistente que responde em linguagem natural, mas só afirma fatos operacionais presentes na base indexada. Cada resposta sai em JSON estruturado (corredor, altitude, pontos de notificação, restrições, nível de confiança, necessidade de handoff) e validada com Pydantic. Quando a pergunta é ambígua, o assistente pede esclarecimento (L1) ou oferece um menu fechado de corredores (L2). Em emergência, pouso fora de rota, tentativa de jailbreak ou pedido explícito de atendimento humano, encerra a automação e sinaliza o handoff para o controle (L3).
+
+**Persona.** Comandante Gabriel Medeiros, piloto executivo que opera nas TMA de São Paulo e Rio de Janeiro e precisa de respostas curtas, exatas e com a fonte indicada. A base também cobre helipontos de Recife e de Pernambuco.
+
+## Aviso de uso
+
+Aplicação exclusivamente didática. As respostas e os mapas não devem ser usados para planejamento ou operação de voo. O handoff é simulado: o aplicativo não transfere a sessão nem contata o CTA.
+
+Os dados em `data/reh/` são sintéticos para avaliação, enriquecidos com **texto** (JSON/Markdown) derivado do AIP (SBSP/SBRJ); o RAG não depende de imagens. Uma operação real exige AIP e NOTAM oficiais.
 
 **Fontes indexadas:** `corredores.json`, `aerodromos.json`, `instalacoes_recife.json`, `helipontos_pernambuco_aerocopilot.json`, `aerodromos_operacionais.md`, `regulamentacao_reh.md` (dados didáticos ROTAER/AISWEB e snapshot da listagem pública AeroCopilot).
 
-O snapshot `helipontos_pernambuco_aerocopilot.json` registra os 37 helipontos exibidos na página pública de Pernambuco, com código, nome, município, elevação, coordenadas WGS84 e link para a ficha do AeroCopilot. No chat, consulte com perguntas como **“quais helipontos existem em Pernambuco?”**, **“quais helipontos existem em Ipojuca?”**, **“dados do heliponto SI6X”** ou **“onde fica SI6X?”**. Listas estaduais e municipais e consultas individuais exibem o mapa didático do OpenStreetMap. É uma cópia estática capturada em 02/12/2026; a listagem resumida não confirma disponibilidade ou autorização de pouso e não substitui dados aeronáuticos oficiais vigentes.
-
-## Equipe
-
-
-
-- Alysson Correia
-- Eduardo Cadiz
+O snapshot `helipontos_pernambuco_aerocopilot.json` registra os 37 helipontos exibidos na página pública de Pernambuco, com código, nome, município, elevação, coordenadas WGS84 e link para a ficha do AeroCopilot. Exemplos de perguntas no chat: **“quais helipontos existem em Pernambuco?”**, **“quais helipontos existem em Ipojuca?”**, **“dados do heliponto SI6X”** e **“onde fica SI6X?”**. Listas estaduais e municipais e consultas individuais exibem o mapa didático do OpenStreetMap. A cópia é estática, capturada em 02/12/2026; a listagem resumida não confirma disponibilidade ou autorização de pouso e não substitui dados aeronáuticos oficiais vigentes.
 
 ## Módulos do desafio
 
@@ -44,7 +64,7 @@ Abra o navegador em `http://localhost:8503`. Na barra lateral: tokens podados, f
 
 **Demo sem crédito OpenAI:** o motor local responde cumprimentos e perguntas gerais; consultas REH usam RAG + árvore de decisão. Com chave e crédito válidos, o LLM enriquece respostas genéricas e operacionais.
 
-**Erro 429 da OpenAI** = conta sem **crédito/saldo** (não é limite de tokens do projeto). Para a entrega, o protótipo **não depende** de LLM pago: RAG + fallbacks + conversa local cobrem a demo. Se quiser LLM gratuito opcional, use [Groq](https://console.groq.com) (camada free) ou [Google AI Studio](https://aistudio.google.com) (Gemini) e configure uma chave no `.env` — integração extra, não obrigatória no edital.
+**Erro 429 da OpenAI** = conta sem **crédito/saldo** (não é limite de tokens do projeto). Para a entrega, o protótipo **não depende** de LLM pago: RAG + fallbacks + conversa local cobrem a demo. Como LLM gratuito opcional, é possível usar [Groq](https://console.groq.com) (camada free) ou [Google AI Studio](https://aistudio.google.com) (Gemini) configurando a chave no `.env` — integração extra, não obrigatória no edital.
 
 ### Testes automatizados
 
@@ -80,12 +100,12 @@ Baixa de novo CIAD, coords, plataforma, regulamentos, procedimentos, CMB/COMPL d
 | JSON Pydantic V2 (campos exatos do edital)   | OK — `schemas/reh_response.py`                        |
 | Sliding window + system prompt fixo          | OK — `engine/conversation.py` (usado na API)          |
 | README + requirements + módulos              | OK                                                    |
-| Repositório GitHub da equipe                 | **Vocês** precisam subir e convidar o professor       |
-| Pitch 10 min (demo, jailbreak, fallback)     | **Vocês** na apresentação                             |
+| Repositório GitHub da equipe                 | OK — este repositório (convite ao professor pendente) |
+| Pitch 10 min (demo, jailbreak, fallback)     | Em preparação — roteiro de demo em `docs/matriz_fallback.md` |
 
 **Não é 100% automático:** a base em `data/reh/` é **protótipo didático** (não cartas ICAO/AIP reais). O edital pede *protótipo*; para operação real entrariam PDFs oficiais no mesmo pipeline.
 
-**Segurança:** nunca commite `.env`. Se a chave vazou em chat, rotacione na OpenAI.
+**Segurança:** o arquivo `.env` não deve ser versionado. Em caso de exposição de chave, ela deve ser revogada e substituída no painel do provedor.
 
 ## Esquema de saída (obrigatório)
 
